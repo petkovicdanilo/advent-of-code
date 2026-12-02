@@ -1,0 +1,42 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+usage() {
+    printf 'Usage: aoc DAY PART INPUT_FILE [-- SOLVER_ARGS...]\n' >&2
+    exit 2
+}
+
+(( $# >= 3 )) || usage
+day=$1
+part=$2
+input=$3
+
+if [[ ! $day =~ ^([1-9]|1[0-2])$ ]] ||
+   [[ ! $part =~ ^[12]$ ]] ||
+   [[ $day == 12 && $part == 2 ]]; then
+    printf 'aoc: no solver for day %s, part %s\n' "$day" "$part" >&2
+    exit 2
+fi
+
+if [[ ! -f $input || ! -r $input ]]; then
+    printf 'aoc: input is not a readable file: %s\n' "$input" >&2
+    exit 2
+fi
+
+input=$(realpath -- "$input")
+shift 3
+if (( $# > 0 )); then
+    [[ $1 == -- ]] || usage
+    shift
+fi
+if (( $# > 0 )); then
+    printf 'aoc: unexpected solver argument: %s\n' "$1" >&2
+    exit 2
+fi
+
+year_dir=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd -P)
+cd -- "$year_dir"
+if [[ $day == 10 && $part == 2 ]]; then
+    exec python3 day10/day10-part2.py "$input"
+fi
+exec go run . "$day" "$part" "$input"
