@@ -6,7 +6,8 @@ use crate::Day;
 pub(crate) struct Day1;
 
 impl Day for Day1 {
-    fn part1(&mut self, input_file: String) -> Result<()> {
+    fn part1(&mut self, input_file: String, args: &[String]) -> Result<()> {
+        crate::reject_solver_args(args)?;
         let numbers = parse_input(input_file)?;
 
         let mut res = 0;
@@ -18,7 +19,8 @@ impl Day for Day1 {
         return Ok(());
     }
 
-    fn part2(&mut self, input_file: String) -> Result<()> {
+    fn part2(&mut self, input_file: String, args: &[String]) -> Result<()> {
+        crate::reject_solver_args(args)?;
         let numbers = parse_input(input_file)?;
 
         let mut res = 0;

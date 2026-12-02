@@ -8,7 +8,8 @@ pub(crate) struct Day16 {
 }
 
 impl Day for Day16 {
-    fn part1(&mut self, input_file: String) -> Result<()> {
+    fn part1(&mut self, input_file: String, args: &[String]) -> Result<()> {
+        crate::reject_solver_args(args)?;
         let mut signal = parse_input(input_file)?;
         // println!("{signal:?}");
         let n = signal.len();
@@ -31,7 +32,8 @@ impl Day for Day16 {
         return Ok(());
     }
 
-    fn part2(&mut self, input_file: String) -> Result<()> {
+    fn part2(&mut self, input_file: String, args: &[String]) -> Result<()> {
+        crate::reject_solver_args(args)?;
         let signal = parse_input(input_file)?;
 
         let mut offset: usize = 0;

@@ -2,13 +2,14 @@ use std::{collections::{HashMap, HashSet}, fs};
 
 use anyhow::{Context, Result, bail};
 
-use crate::Day;
+use crate::{Day, example_option, reject_solver_args};
 
 pub(crate) struct Day24 {
 }
 
 impl Day for Day24 {
-    fn part1(&mut self, input_file: String) -> Result<()> {
+    fn part1(&mut self, input_file: String, args: &[String]) -> Result<()> {
+        reject_solver_args(args)?;
         let mut layout = parse_input(input_file)?;
         // println!("{layout:#?}");
         let mut states = HashSet::new();
@@ -27,15 +28,15 @@ impl Day for Day24 {
         return Ok(());
     }
 
-    fn part2(&mut self, input_file: String) -> Result<()> {
+    fn part2(&mut self, input_file: String, args: &[String]) -> Result<()> {
+        let example = example_option(args)?;
         let layout = parse_input(input_file)?;
 
-        const ITER: usize = 200;
-        // const ITER: usize = 10;
+        let iter: usize = if example { 10 } else { 200 };
 
         let mut layout = RecursiveLayout::new(layout);
 
-        for _ in 0..ITER {
+        for _ in 0..iter {
             layout.step()?;
         }
 

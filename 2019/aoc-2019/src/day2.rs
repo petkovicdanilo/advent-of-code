@@ -5,7 +5,8 @@ use crate::{Day, computer::Computer};
 pub(crate) struct Day2;
 
 impl Day for Day2 {
-    fn part1(&mut self, input_file: String) -> Result<()> {
+    fn part1(&mut self, input_file: String, args: &[String]) -> Result<()> {
+        crate::reject_solver_args(args)?;
         let mut computer = Computer::from_file(&input_file)?;
         computer.memory.write(1, 12);
         computer.memory.write(2, 2);
@@ -18,7 +19,8 @@ impl Day for Day2 {
         return Ok(());
     }
 
-    fn part2(&mut self, input_file: String) -> Result<()> {
+    fn part2(&mut self, input_file: String, args: &[String]) -> Result<()> {
+        crate::reject_solver_args(args)?;
         let computer = Computer::from_file(&input_file)?;
 
         for i in 0..=99 {

@@ -8,7 +8,8 @@ pub(crate) struct Day14 {
 }
 
 impl Day for Day14 {
-    fn part1(&mut self, input_file: String) -> Result<()> {
+    fn part1(&mut self, input_file: String, args: &[String]) -> Result<()> {
+        crate::reject_solver_args(args)?;
         let reactions = parse_input(input_file)?;
         // println!("{reactions:#?}");
 
@@ -27,7 +28,8 @@ impl Day for Day14 {
         return Ok(());
     }
 
-    fn part2(&mut self, input_file: String) -> Result<()> {
+    fn part2(&mut self, input_file: String, args: &[String]) -> Result<()> {
+        crate::reject_solver_args(args)?;
         let reactions = parse_input(input_file)?;
 
         let mut chem_to_reaction_map = HashMap::new();

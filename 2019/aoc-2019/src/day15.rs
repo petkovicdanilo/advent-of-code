@@ -8,7 +8,8 @@ pub(crate) struct Day15 {
 }
 
 impl Day for Day15 {
-    fn part1(&mut self, input_file: String) -> Result<()> {
+    fn part1(&mut self, input_file: String, args: &[String]) -> Result<()> {
+        crate::reject_solver_args(args)?;
         let mut computer = Computer::from_file(&input_file)?;
 
         let mut field_map = HashMap::new();
@@ -23,7 +24,8 @@ impl Day for Day15 {
         return Ok(());
     }
 
-    fn part2(&mut self, input_file: String) -> Result<()> {
+    fn part2(&mut self, input_file: String, args: &[String]) -> Result<()> {
+        crate::reject_solver_args(args)?;
         let mut computer = Computer::from_file(&input_file)?;
 
         let mut field_map = HashMap::new();

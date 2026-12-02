@@ -1,6 +1,6 @@
 use std::fs;
 
-use crate::Day;
+use crate::{Day, example_option, reject_solver_args};
 
 use anyhow::{Context, Result};
 
@@ -8,7 +8,8 @@ pub(crate) struct Day12 {
 }
 
 impl Day for Day12 {
-    fn part1(&mut self, input_file: String) -> Result<()> {
+    fn part1(&mut self, input_file: String, args: &[String]) -> Result<()> {
+        let example = example_option(args)?;
         let mut positions = parse_input(input_file)?;
         // println!("{positions:?}");
 
@@ -18,8 +19,7 @@ impl Day for Day12 {
             velocities.push(Vec3 { x: 0, y: 0, z: 0 });
         }
 
-        const ITER: u32 = 1000;
-        // const ITER: u32 = 100;
+        let iter: u32 = if example { 100 } else { 1000 };
 
         // for i in 0..l {
         //     let pos = &positions[i];
@@ -28,7 +28,7 @@ impl Day for Day12 {
         // }
         // println!();
 
-        for _ in 1..=ITER {
+        for _ in 1..=iter {
             for i in 0..l-1 {
                 for j in (i+1)..l {
                     let first = &positions[i];
@@ -93,7 +93,8 @@ impl Day for Day12 {
         return Ok(());
     }
 
-    fn part2(&mut self, input_file: String) -> Result<()> {
+    fn part2(&mut self, input_file: String, args: &[String]) -> Result<()> {
+        reject_solver_args(args)?;
         let mut positions = parse_input(input_file)?;
 
         let l = positions.len();

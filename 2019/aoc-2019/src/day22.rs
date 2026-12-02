@@ -2,34 +2,36 @@ use std::fs;
 
 use anyhow::{Context, Result, bail};
 
-use crate::Day;
+use crate::{Day, example_option, reject_solver_args};
 
 pub(crate) struct Day22 {
 }
 
 impl Day for Day22 {
-    fn part1(&mut self, input_file: String) -> Result<()> {
+    fn part1(&mut self, input_file: String, args: &[String]) -> Result<()> {
+        let example = example_option(args)?;
         let instructions = parse_input(input_file)?;
         // println!("{instructions:?}");
-        
-        // const N: i128 = 10;
-        const N: i128 = 10007;
 
-        let mut idx = 2019;
-        for instruction in &instructions {
-            let (a, b) = coeff(&instruction, N);
-            idx = (a * idx + b) % N;
-            if idx < 0 {
-                idx += N;
+        if example {
+            let n: i128 = 10;
+            let mut deck = vec![0i128; n as usize];
+            for card in 0..n {
+                let idx = shuffled_position(card, n, &instructions);
+                deck[idx as usize] = card;
             }
+            println!("{deck:?}");
+            return Ok(());
         }
 
-        println!("{idx}");
+        let n: i128 = 10007;
+        println!("{}", shuffled_position(2019, n, &instructions));
 
         return Ok(());
     }
 
-    fn part2(&mut self, input_file: String) -> Result<()> {
+    fn part2(&mut self, input_file: String, args: &[String]) -> Result<()> {
+        reject_solver_args(args)?;
         let instructions = parse_input(input_file)?;
 
         let mut a = 1;
@@ -63,6 +65,18 @@ impl Day for Day22 {
 
         return Ok(());
     }
+}
+
+fn shuffled_position(card: i128, n: i128, instructions: &[Instruction]) -> i128 {
+    let mut idx = card;
+    for instruction in instructions {
+        let (a, b) = coeff(instruction, n);
+        idx = (a * idx + b) % n;
+        if idx < 0 {
+            idx += n;
+        }
+    }
+    idx
 }
 
 // can be interpreted as linear function with modulo arithmetic

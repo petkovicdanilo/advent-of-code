@@ -11,7 +11,8 @@ pub(crate) struct Day8 {
 }
 
 impl Day for Day8 {
-    fn part1(&mut self, input_file: String) -> Result<()> {
+    fn part1(&mut self, input_file: String, args: &[String]) -> Result<()> {
+        crate::reject_solver_args(args)?;
         let layers = parse_input(input_file)?;
 
         let mut min_idx = 0;
@@ -43,7 +44,8 @@ impl Day for Day8 {
         return Ok(());
     }
 
-    fn part2(&mut self, input_file: String) -> Result<()> {
+    fn part2(&mut self, input_file: String, args: &[String]) -> Result<()> {
+        crate::reject_solver_args(args)?;
         let layers = parse_input(input_file)?;
         let n = (ROWS * COLS) as usize;
 

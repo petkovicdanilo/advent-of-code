@@ -55,8 +55,23 @@ use crate::day24::Day24;
 use crate::day25::Day25;
 
 trait Day {
-    fn part1(&mut self, input_file: String) -> Result<()>;
-    fn part2(&mut self, input_file: String) -> Result<()>;
+    fn part1(&mut self, input_file: String, args: &[String]) -> Result<()>;
+    fn part2(&mut self, input_file: String, args: &[String]) -> Result<()>;
+}
+
+fn reject_solver_args(args: &[String]) -> Result<()> {
+    if let Some(arg) = args.first() {
+        bail!("Unexpected solver argument: {arg}");
+    }
+    Ok(())
+}
+
+fn example_option(args: &[String]) -> Result<bool> {
+    match args {
+        [] => Ok(false),
+        [arg] if arg == "--example" => Ok(true),
+        _ => bail!("Expected no solver arguments or only --example"),
+    }
 }
 
 fn get_day(n: i32) -> Result<Box<dyn Day>> {
@@ -159,11 +174,13 @@ fn main() -> Result<()> {
         bail!("Invalid argument for part");
     }
 
+    let solver_args = &args[4..];
+
     if part == 1 {
-        day.part1(input_file)?;
+        day.part1(input_file, solver_args)?;
         return Ok(());
     } else {
-        day.part2(input_file)?;
+        day.part2(input_file, solver_args)?;
         return Ok(());
     }
 }

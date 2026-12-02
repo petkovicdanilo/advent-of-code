@@ -8,7 +8,8 @@ pub(crate) struct Day20 {
 }
 
 impl Day for Day20 {
-    fn part1(&mut self, input_file: String) -> Result<()> {
+    fn part1(&mut self, input_file: String, args: &[String]) -> Result<()> {
+        crate::reject_solver_args(args)?;
         let input = parse_input(input_file)?;
         // println!("{input:?}");
         // for row in &input.mat {
@@ -31,7 +32,8 @@ impl Day for Day20 {
         return Ok(());
     }
 
-    fn part2(&mut self, input_file: String) -> Result<()> {
+    fn part2(&mut self, input_file: String, args: &[String]) -> Result<()> {
+        crate::reject_solver_args(args)?;
         let input = parse_input(input_file)?;
 
         let res = dijkstra2(&input)?;

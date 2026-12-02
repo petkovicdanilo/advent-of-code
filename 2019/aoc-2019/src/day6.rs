@@ -7,7 +7,8 @@ use crate::Day;
 pub(crate) struct Day6;
 
 impl Day for Day6 {
-    fn part1(&mut self, input_file: String) -> Result<()> {
+    fn part1(&mut self, input_file: String, args: &[String]) -> Result<()> {
+        crate::reject_solver_args(args)?;
         let orbit_map = parse_input(input_file)?;
         // println!("{orbit_map:#?}");
 
@@ -25,7 +26,8 @@ impl Day for Day6 {
         return Ok(());
     }
 
-    fn part2(&mut self, input_file: String) -> Result<()> {
+    fn part2(&mut self, input_file: String, args: &[String]) -> Result<()> {
+        crate::reject_solver_args(args)?;
         let orbit_map = parse_input(input_file)?;
 
         let mut parent_map = HashMap::<String, String>::new();

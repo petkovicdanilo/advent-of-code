@@ -1,0 +1,35 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+usage() {
+    printf 'Usage: aoc DAY PART INPUT_FILE [-- SOLVER_ARGS...]\n' >&2
+    exit 2
+}
+
+(( $# >= 3 )) || usage
+day=$1
+part=$2
+input=$3
+
+if [[ ! $day =~ ^([1-9]|1[0-9]|2[0-5])$ ]] ||
+   [[ ! $part =~ ^[12]$ ]] ||
+   [[ $day == 25 && $part == 2 ]]; then
+    printf 'aoc: no solver for day %s, part %s\n' "$day" "$part" >&2
+    exit 2
+fi
+
+if [[ ! -f $input || ! -r $input ]]; then
+    printf 'aoc: input is not a readable file: %s\n' "$input" >&2
+    exit 2
+fi
+
+input=$(realpath -- "$input")
+shift 3
+if (( $# > 0 )); then
+    [[ $1 == -- ]] || usage
+    shift
+fi
+
+year_dir=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd -P)
+cd -- "$year_dir/aoc-2019"
+exec cargo run --locked --quiet -- "$day" "$part" "$input" "$@"

@@ -6,7 +6,8 @@ use anyhow::{Context, Result, bail};
 pub(crate) struct Day3;
 
 impl Day for Day3 {
-    fn part1(&mut self, input_file: String) -> anyhow::Result<()> {
+    fn part1(&mut self, input_file: String, args: &[String]) -> anyhow::Result<()> {
+        crate::reject_solver_args(args)?;
         let (l1, l2) = parse_input(input_file)?;
 
         let mut panel: HashSet<(i32, i32)> = HashSet::new();
@@ -48,7 +49,8 @@ impl Day for Day3 {
         return Ok(());
     }
 
-    fn part2(&mut self, input_file: String) -> anyhow::Result<()> {
+    fn part2(&mut self, input_file: String, args: &[String]) -> anyhow::Result<()> {
+        crate::reject_solver_args(args)?;
         let (l1, l2) = parse_input(input_file)?;
 
         let mut panel: HashMap<(i32, i32), u32> = HashMap::new();

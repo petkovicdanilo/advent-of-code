@@ -6,7 +6,8 @@ pub(crate) struct Day7 {
 }
 
 impl Day for Day7 {
-    fn part1(&mut self, input_file: String) -> Result<()> {
+    fn part1(&mut self, input_file: String, args: &[String]) -> Result<()> {
+        crate::reject_solver_args(args)?;
         let computer = Computer::from_file(&input_file)?;
         let permutations = generate_permutations(5);
         let mut res = 0;
@@ -82,7 +83,8 @@ impl Day for Day7 {
         return Ok(());
     }
 
-    fn part2(&mut self, input_file: String) -> Result<()> {
+    fn part2(&mut self, input_file: String, args: &[String]) -> Result<()> {
+        crate::reject_solver_args(args)?;
         let computer = Computer::from_file(&input_file)?;
         let permutations = generate_permutations(5);
         let mut res = 0;

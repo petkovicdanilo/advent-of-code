@@ -10,7 +10,8 @@ pub(crate) struct Day23 {
 const N: usize = 50;
 
 impl Day for Day23 {
-    fn part1(&mut self, input_file: String) -> Result<()> {
+    fn part1(&mut self, input_file: String, args: &[String]) -> Result<()> {
+        crate::reject_solver_args(args)?;
         let computer = Computer::from_file(&input_file)?;
 
         let mut computers = Vec::with_capacity(N);
@@ -70,7 +71,8 @@ impl Day for Day23 {
         return Ok(());
     }
 
-    fn part2(&mut self, input_file: String) -> Result<()> {
+    fn part2(&mut self, input_file: String, args: &[String]) -> Result<()> {
+        crate::reject_solver_args(args)?;
         let computer = Computer::from_file(&input_file)?;
 
         let mut computers = Vec::with_capacity(N);

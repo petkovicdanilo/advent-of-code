@@ -2,13 +2,14 @@ use std::{collections::HashMap, fs};
 
 use anyhow::{Context, Result};
 
-use crate::{Day, computer::Computer};
+use crate::{Day, computer::Computer, example_option, reject_solver_args};
 
 pub(crate) struct Day19 {
 }
 
 impl Day for Day19 {
-    fn part1(&mut self, input_file: String) -> Result<()> {
+    fn part1(&mut self, input_file: String, args: &[String]) -> Result<()> {
+        reject_solver_args(args)?;
         let computer = Computer::from_file(&input_file)?;
         let mut memo = HashMap::new();
 
@@ -24,15 +25,15 @@ impl Day for Day19 {
         return Ok(());
     }
 
-    fn part2(&mut self, input_file: String) -> Result<()> {
+    fn part2(&mut self, input_file: String, args: &[String]) -> Result<()> {
+        let example = example_option(args)?;
         let computer = Computer::from_file(&input_file)?;
         let mut memo = HashMap::new();
         // let test_input = parse_test_input(input_file)?;
 
-        const DIM: usize = 100;
-        // const DIM: usize = 10;
+        let dim: usize = if example { 10 } else { 100 };
 
-        let mut y: usize = DIM - 1;
+        let mut y: usize = dim - 1;
         let mut x: usize = y - 1;
 
         loop {
@@ -44,7 +45,7 @@ impl Day for Day19 {
             let y2 = y;
             let x1 = x;
 
-            let x2 = x + DIM - 1;
+            let x2 = x + dim - 1;
             // bottom right
             if !check(computer.clone(), (y2, x2), &mut memo)? {
             // if !test_check(&test_input, (y2, x2)) {
@@ -52,7 +53,7 @@ impl Day for Day19 {
                 continue;
             }
 
-            let y1 = y as isize - DIM as isize + 1;
+            let y1 = y as isize - dim as isize + 1;
             if y1 < 0 {
                 y += 1;
                 continue;
