@@ -1,2 +1,4 @@
-.zig-cache
-zig-out
+inputs/
+examples/
+.zig-cache/
+zig-out/
