@@ -1,15 +1,17 @@
 const std = @import("std");
+const solver_args = @import("solver_args.zig");
 const print = std.debug.print;
 const ArrayList = std.ArrayList;
 const Allocator = std.mem.Allocator;
 
 const ProblemInput = std.meta.Tuple(&.{ArrayList(u32), ArrayList(u32)});
 
-pub fn solvePartOne() !void {
+pub fn solvePartOne(file_name: []const u8, args: []const []const u8) !void {
+    try solver_args.requireNone(args);
     var gpa = std.heap.GeneralPurposeAllocator(.{}){};
     const allocator = gpa.allocator();
 
-    const p = try parseInput(allocator);
+    const p = try parseInput(allocator, file_name);
     const first_list = p[0];
     const second_list = p[1];
 
@@ -28,11 +30,12 @@ pub fn solvePartOne() !void {
     print("{d}\n", .{res});
 }
 
-pub fn solvePartTwo() !void {
+pub fn solvePartTwo(file_name: []const u8, args: []const []const u8) !void {
+    try solver_args.requireNone(args);
     var gpa = std.heap.GeneralPurposeAllocator(.{}){};
     const allocator = gpa.allocator();
 
-    const p = try parseInput(allocator);
+    const p = try parseInput(allocator, file_name);
     const first_list = p[0];
     const second_list = p[1];
 
@@ -53,8 +56,8 @@ pub fn solvePartTwo() !void {
     print("{d}\n", .{res});
 }
 
-fn parseInput(allocator: Allocator) !ProblemInput {
-    const file = try std.fs.cwd().openFile("examples/day1.txt", .{});
+fn parseInput(allocator: Allocator, file_name: []const u8) !ProblemInput {
+    const file = try std.fs.cwd().openFile(file_name, .{});
     defer file.close();
 
     var first_list = ArrayList(u32).init(allocator);

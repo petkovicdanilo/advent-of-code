@@ -1,4 +1,5 @@
 const std = @import("std");
+const solver_args = @import("solver_args.zig");
 const print = std.debug.print;
 const ArrayList = std.ArrayList;
 const Allocator = std.mem.Allocator;
@@ -114,12 +115,14 @@ fn getInput(allocator: Allocator, file_name: []const u8) !Input {
 
 const SequenceMap = std.StringHashMap(AutoHashMap(u8, u64));
 
-pub fn solvePartOne() !void {
-    try solve(2, "examples/day21.txt");
+pub fn solvePartOne(file_name: []const u8, args: []const []const u8) !void {
+    try solver_args.requireNone(args);
+    try solve(2, file_name);
 }
 
-pub fn solvePartTwo() !void {
-    try solve(25, "examples/day21.txt");
+pub fn solvePartTwo(file_name: []const u8, args: []const []const u8) !void {
+    try solver_args.requireNone(args);
+    try solve(25, file_name);
 }
 
 fn solve(levels: u8, file_name: []const u8) !void {

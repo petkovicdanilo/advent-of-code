@@ -1,4 +1,5 @@
 const std = @import("std");
+const solver_args = @import("solver_args.zig");
 const print = std.debug.print;
 const ArrayList = std.ArrayList;
 const AutoHashMap = std.AutoHashMap;
@@ -65,11 +66,12 @@ const Input = struct {
     }
 };
 
-pub fn solvePartOne() !void {
+pub fn solvePartOne(file_name: []const u8, args: []const []const u8) !void {
+    try solver_args.requireNone(args);
     var gpa = std.heap.GeneralPurposeAllocator(.{}){};
     const allocator = gpa.allocator();
 
-    var input = try Input.init(allocator, "examples/day19.txt");
+    var input = try Input.init(allocator, file_name);
     defer input.deinit();
 
     var len_to_patterns = AutoHashMap(usize, StringHashMap(void)).init(allocator);
@@ -152,11 +154,12 @@ fn possible(
     return false;
 }
 
-pub fn solvePartTwo() !void {
+pub fn solvePartTwo(file_name: []const u8, args: []const []const u8) !void {
+    try solver_args.requireNone(args);
     var gpa = std.heap.GeneralPurposeAllocator(.{}){};
     const allocator = gpa.allocator();
 
-    var input = try Input.init(allocator, "examples/day19.txt");
+    var input = try Input.init(allocator, file_name);
     defer input.deinit();
 
     var len_to_patterns = AutoHashMap(usize, StringHashMap(void)).init(allocator);

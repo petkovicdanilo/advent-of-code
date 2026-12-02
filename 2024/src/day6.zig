@@ -1,4 +1,5 @@
 const std = @import("std");
+const solver_args = @import("solver_args.zig");
 const print = std.debug.print;
 const ArrayList = std.ArrayList;
 const Allocator = std.mem.Allocator;
@@ -73,11 +74,12 @@ const Input = struct {
     }
 };
 
-pub fn solvePartOne() !void {
+pub fn solvePartOne(file_name: []const u8, args: []const []const u8) !void {
+    try solver_args.requireNone(args);
     var gpa = std.heap.GeneralPurposeAllocator(.{}){};
     const allocator = gpa.allocator();
 
-    var input = try Input.init(allocator, "examples/day6.txt");
+    var input = try Input.init(allocator, file_name);
     defer input.deinit();
 
     var player = input.player;
@@ -87,7 +89,6 @@ pub fn solvePartOne() !void {
     var visited = ArrayList(ArrayList([4]bool)).init(allocator);
     for (grid.items) |_| {
         var row = ArrayList([4]bool).init(allocator);
-        row.clone();
         for (grid.items[0].items) |_| {
             try row.append(.{ false, false, false, false });
         }
@@ -150,11 +151,12 @@ pub fn solvePartOne() !void {
     print("{d}\n", .{num_visited});
 }
 
-pub fn solvePartTwo() !void {
+pub fn solvePartTwo(file_name: []const u8, args: []const []const u8) !void {
+    try solver_args.requireNone(args);
     var gpa = std.heap.GeneralPurposeAllocator(.{}){};
     const allocator = gpa.allocator();
 
-    var input = try Input.init(allocator, "examples/day6.txt");
+    var input = try Input.init(allocator, file_name);
     defer input.deinit();
 
     var player = input.player;

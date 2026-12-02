@@ -1,4 +1,5 @@
 const std = @import("std");
+const solver_args = @import("solver_args.zig");
 const print = std.debug.print;
 const ArrayList = std.ArrayList;
 const AutoHashMap = std.AutoHashMap;
@@ -29,11 +30,12 @@ fn getInput(allocator: Allocator, file_name: []const u8) !Input {
 }
 
 
-pub fn solvePartOne() !void {
+pub fn solvePartOne(file_name: []const u8, args: []const []const u8) !void {
+    try solver_args.requireNone(args);
     var gpa = std.heap.GeneralPurposeAllocator(.{}){};
     const allocator = gpa.allocator();
 
-    var input = try getInput(allocator, "examples/day22.txt");
+    var input = try getInput(allocator, file_name);
     defer input.deinit();
 
     const steps: u32 = 2000;
@@ -57,11 +59,12 @@ pub fn solvePartOne() !void {
     print("{d}\n", .{res});
 }
 
-pub fn solvePartTwo() !void {
+pub fn solvePartTwo(file_name: []const u8, args: []const []const u8) !void {
+    try solver_args.requireNone(args);
     var gpa = std.heap.GeneralPurposeAllocator(.{}){};
     const allocator = gpa.allocator();
 
-    var input = try getInput(allocator, "examples/day22-2.txt");
+    var input = try getInput(allocator, file_name);
     defer input.deinit();
 
     var max_bananas = AutoHashMap([4]i8, u32).init(allocator);
@@ -148,4 +151,3 @@ fn process3(num: u64) u64 {
     const mask = (1 << 24) - 1;
     return tmp & mask;
 }
-

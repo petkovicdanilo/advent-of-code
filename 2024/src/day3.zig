@@ -1,4 +1,5 @@
 const std = @import("std");
+const solver_args = @import("solver_args.zig");
 const print = std.debug.print;
 const ArrayList = std.ArrayList;
 const Allocator = std.mem.Allocator;
@@ -8,11 +9,12 @@ const ParseCommandResult = Tuple(&.{?bool, []u8});
 const ParseIntResult = Tuple(&.{?u32, []u8});
 const ExpectResult = Tuple(&.{bool, []u8});
 
-pub fn solvePartOne() !void {
+pub fn solvePartOne(file_name: []const u8, args: []const []const u8) !void {
+    try solver_args.requireNone(args);
     var gpa = std.heap.GeneralPurposeAllocator(.{}){};
     const allocator = gpa.allocator();
 
-    const input = try getInput(allocator, "examples/day3.txt");
+    const input = try getInput(allocator, file_name);
     defer allocator.free(input);
      
     var result: u64 = 0;
@@ -32,11 +34,12 @@ pub fn solvePartOne() !void {
     print("{d}\n", .{result});
 }
 
-pub fn solvePartTwo() !void {
+pub fn solvePartTwo(file_name: []const u8, args: []const []const u8) !void {
+    try solver_args.requireNone(args);
     var gpa = std.heap.GeneralPurposeAllocator(.{}){};
     const allocator = gpa.allocator();
 
-    const input = try getInput(allocator, "examples/day3.txt");
+    const input = try getInput(allocator, file_name);
     defer allocator.free(input);
 
     var result: u64 = 0;

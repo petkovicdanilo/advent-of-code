@@ -1,13 +1,15 @@
 const std = @import("std");
+const solver_args = @import("solver_args.zig");
 const print = std.debug.print;
 const ArrayList = std.ArrayList;
 const Allocator = std.mem.Allocator;
 
-pub fn solvePartOne() !void {
+pub fn solvePartOne(file_name: []const u8, args: []const []const u8) !void {
+    try solver_args.requireNone(args);
     var gpa = std.heap.GeneralPurposeAllocator(.{}){};
     const allocator = gpa.allocator();
 
-    const matrix = try getInput(allocator, "examples/day4.txt");
+    const matrix = try getInput(allocator, file_name);
     var count: u32 = 0;
 
     const dr = [_]i32{ -1, -1, -1,  0, 0,  1, 1, 1};
@@ -35,11 +37,12 @@ pub fn solvePartOne() !void {
     matrix.deinit();
 }
 
-pub fn solvePartTwo() !void {
+pub fn solvePartTwo(file_name: []const u8, args: []const []const u8) !void {
+    try solver_args.requireNone(args);
     var gpa = std.heap.GeneralPurposeAllocator(.{}){};
     const allocator = gpa.allocator();
 
-    const matrix = try getInput(allocator, "examples/day4.txt");
+    const matrix = try getInput(allocator, file_name);
     var count: u32 = 0;
 
     const dr = [_]i32{ -1, -1,  1, 1 };

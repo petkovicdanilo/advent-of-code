@@ -1,4 +1,5 @@
 const std = @import("std");
+const solver_args = @import("solver_args.zig");
 const print = std.debug.print;
 const ArrayList = std.ArrayList;
 const Allocator = std.mem.Allocator;
@@ -44,19 +45,18 @@ fn getInput(allocator: Allocator, file_name: []const u8) !Input {
     return input;
 }
 
-// for example
-const R = 7;
-const C = 7;
+pub fn solvePartOne(file_name: []const u8, args: []const []const u8) !void {
+    if (try solver_args.example(args)) {
+        return solvePartOneWithSize(7, 7, 12, file_name);
+    }
+    return solvePartOneWithSize(71, 71, 1024, file_name);
+}
 
-// for input
-// const R = 71;
-// const C = 71;
-
-pub fn solvePartOne() !void {
+fn solvePartOneWithSize(comptime R: usize, comptime C: usize, comptime LIMIT: usize, file_name: []const u8) !void {
     var gpa = std.heap.GeneralPurposeAllocator(.{}){};
     const allocator = gpa.allocator();
 
-    var input = try getInput(allocator, "examples/day18.txt");
+    var input = try getInput(allocator, file_name);
     defer input.deinit();
 
     var map: [R][C]u8 = undefined;
@@ -66,12 +66,6 @@ pub fn solvePartOne() !void {
             map[r][c] = '.';
         }
     }
-
-    // for input
-    const LIMIT = 1024;
-
-    // for example
-    // const LIMIT = 12;
 
     for (0.., input.items) |i, falling| {
         if (i == LIMIT) {
@@ -86,7 +80,7 @@ pub fn solvePartOne() !void {
     const end_r = R - 1;
     const end_c = C - 1;
 
-    const dist_map = try dijkstra(allocator, start_r, start_c, map);
+    const dist_map = try dijkstra(R, C, allocator, start_r, start_c, map);
 
     print("{d}\n", .{dist_map[end_r][end_c]});
 }
@@ -95,7 +89,7 @@ fn positonDistLessThan(_: void, a: PositionDist, b: PositionDist) std.math.Order
     return std.math.order(a.dist, b.dist);
 }
 
-fn inBounds(r: i32, c: i32,) bool {
+fn inBounds(comptime R: usize, comptime C: usize, r: i32, c: i32) bool {
     const rows_i32 = @as(i32, @intCast(R));
     const cols_i32 = @as(i32, @intCast(C));
 
@@ -103,6 +97,8 @@ fn inBounds(r: i32, c: i32,) bool {
 }
 
 fn dijkstra(
+    comptime R: usize,
+    comptime C: usize,
     allocator: Allocator,
     start_r: usize,
     start_c: usize,
@@ -134,7 +130,7 @@ fn dijkstra(
             const next_r_i32 = @as(i32, @intCast(curr.r)) + dr[d];
             const next_c_i32 = @as(i32, @intCast(curr.c)) + dc[d];
 
-            if (!inBounds(next_r_i32, next_c_i32)) {
+            if (!inBounds(R, C, next_r_i32, next_c_i32)) {
                 continue;
             }
 
@@ -163,11 +159,18 @@ fn dijkstra(
     return dist;
 }
 
-pub fn solvePartTwo() !void {
+pub fn solvePartTwo(file_name: []const u8, args: []const []const u8) !void {
+    if (try solver_args.example(args)) {
+        return solvePartTwoWithSize(7, 7, file_name);
+    }
+    return solvePartTwoWithSize(71, 71, file_name);
+}
+
+fn solvePartTwoWithSize(comptime R: usize, comptime C: usize, file_name: []const u8) !void {
     var gpa = std.heap.GeneralPurposeAllocator(.{}){};
     const allocator = gpa.allocator();
 
-    var input = try getInput(allocator, "examples/day18.txt");
+    var input = try getInput(allocator, file_name);
     defer input.deinit();
 
     var map: [R][C]u8 = undefined;
@@ -195,7 +198,7 @@ pub fn solvePartTwo() !void {
             map[falling.r][falling.c] = '#';
         }
 
-        const dist_map = try dijkstra(allocator, start_r, start_c, map);
+        const dist_map = try dijkstra(R, C, allocator, start_r, start_c, map);
 
         if (dist_map[end_r][end_c] == std.math.maxInt(u32)) {
             res = input.items[mid];

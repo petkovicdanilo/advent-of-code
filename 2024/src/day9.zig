@@ -1,4 +1,5 @@
 const std = @import("std");
+const solver_args = @import("solver_args.zig");
 const print = std.debug.print;
 const ArrayList = std.ArrayList;
 const Allocator = std.mem.Allocator;
@@ -100,11 +101,12 @@ fn getInputPartTwo(allocator: Allocator, file_name: []const u8) !InputPartTwo {
     };
 }
 
-pub fn solvePartOne() !void {
+pub fn solvePartOne(file_name: []const u8, args: []const []const u8) !void {
+    try solver_args.requireNone(args);
     var gpa = std.heap.GeneralPurposeAllocator(.{}){};
     const allocator = gpa.allocator();
 
-    const input = try getInput(allocator, "examples/day9.txt");
+    const input = try getInput(allocator, file_name);
     var curr_block: usize = 0;
     var checksum: u64 = 0;
 
@@ -150,11 +152,12 @@ pub fn solvePartOne() !void {
     print("{d}\n", .{checksum});
 }
 
-pub fn solvePartTwo() !void {
+pub fn solvePartTwo(file_name: []const u8, args: []const []const u8) !void {
+    try solver_args.requireNone(args);
     var gpa = std.heap.GeneralPurposeAllocator(.{}){};
     const allocator = gpa.allocator();
 
-    var input = try getInputPartTwo(allocator, "examples/day9.txt");
+    var input = try getInputPartTwo(allocator, file_name);
     var checksum: u64 = 0;
 
     var right: usize = input.file_sections.items.len - 1;

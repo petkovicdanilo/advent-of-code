@@ -1,4 +1,5 @@
 const std = @import("std");
+const solver_args = @import("solver_args.zig");
 const print = std.debug.print;
 const ArrayList = std.ArrayList;
 const Allocator = std.mem.Allocator;
@@ -29,19 +30,21 @@ fn getInput(allocator: Allocator, file_name: []const u8) !Input {
     return input;
 }
 
-pub fn solvePartOne() !void {
-    try solve(comptime 25);
+pub fn solvePartOne(file_name: []const u8, args: []const []const u8) !void {
+    try solver_args.requireNone(args);
+    try solve(comptime 25, file_name);
 }
 
-pub fn solvePartTwo() !void {
-    try solve(comptime 75);
+pub fn solvePartTwo(file_name: []const u8, args: []const []const u8) !void {
+    try solver_args.requireNone(args);
+    try solve(comptime 75, file_name);
 }
 
-fn solve(comptime n: u32) !void {
+fn solve(comptime n: u32, file_name: []const u8) !void {
     var gpa = std.heap.GeneralPurposeAllocator(.{}){};
     const allocator = gpa.allocator();
 
-    const input = try getInput(allocator, "examples/day11.txt");
+    const input = try getInput(allocator, file_name);
     defer input.deinit();
 
     var visited: [n + 1]AutoHashMap(u128, u128) = undefined;

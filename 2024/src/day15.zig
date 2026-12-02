@@ -1,4 +1,5 @@
 const std = @import("std");
+const solver_args = @import("solver_args.zig");
 const print = std.debug.print;
 const ArrayList = std.ArrayList;
 const Allocator = std.mem.Allocator;
@@ -105,11 +106,12 @@ fn inBounds(r: i32, c: i32, rows: usize, cols: usize) bool {
     return (r >= 0 and r < rows_i32 and c >= 0 and c < cols_i32);
 }
 
-pub fn solvePartOne() !void {
+pub fn solvePartOne(file_name: []const u8, args: []const []const u8) !void {
+    try solver_args.requireNone(args);
     var gpa = std.heap.GeneralPurposeAllocator(.{}){};
     const allocator = gpa.allocator();
 
-    var input = try Input.init(allocator, "examples/day15.txt");
+    var input = try Input.init(allocator, file_name);
     defer input.deinit();
 
     const rows = input.map.items.len;
@@ -202,11 +204,12 @@ fn findFirstEmpty(
     }
 }
 
-pub fn solvePartTwo() !void {
+pub fn solvePartTwo(file_name: []const u8, args: []const []const u8) !void {
+    try solver_args.requireNone(args);
     var gpa = std.heap.GeneralPurposeAllocator(.{}){};
     const allocator = gpa.allocator();
 
-    var input = try Input.init(allocator, "examples/day15.txt");
+    var input = try Input.init(allocator, file_name);
     defer input.deinit();
 
     var map = ArrayList(ArrayList(u8)).init(allocator);

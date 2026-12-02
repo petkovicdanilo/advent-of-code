@@ -1,15 +1,17 @@
 const std = @import("std");
+const solver_args = @import("solver_args.zig");
 const print = std.debug.print;
 const ArrayList = std.ArrayList;
 const Allocator = std.mem.Allocator;
 
 const ProblemInput = ArrayList(ArrayList(i32));
 
-pub fn solvePartOne() !void {
+pub fn solvePartOne(file_name: []const u8, args: []const []const u8) !void {
+    try solver_args.requireNone(args);
     var gpa = std.heap.GeneralPurposeAllocator(.{}){};
     const allocator = gpa.allocator();
 
-    const report_list = try parseInput(allocator);
+    const report_list = try parseInput(allocator, file_name);
 
     var num_safe: u32 = 0;
 
@@ -22,11 +24,12 @@ pub fn solvePartOne() !void {
     print("{d}\n", .{num_safe});
 }
 
-pub fn solvePartTwo() !void {
+pub fn solvePartTwo(file_name: []const u8, args: []const []const u8) !void {
+    try solver_args.requireNone(args);
     var gpa = std.heap.GeneralPurposeAllocator(.{}){};
     const allocator = gpa.allocator();
 
-    const report_list = try parseInput(allocator);
+    const report_list = try parseInput(allocator, file_name);
 
     var num_safe: u32 = 0;
     for (report_list.items) |report| {
@@ -181,8 +184,8 @@ fn isReportSafeWithSign(report: []i32, sign: i32) !bool {
     return true;
 }
 
-fn parseInput(allocator: Allocator) !ProblemInput {
-    const file = try std.fs.cwd().openFile("examples/day2.txt", .{});
+fn parseInput(allocator: Allocator, file_name: []const u8) !ProblemInput {
+    const file = try std.fs.cwd().openFile(file_name, .{});
     defer file.close();
 
     var input = ArrayList(ArrayList(i32)).init(allocator);

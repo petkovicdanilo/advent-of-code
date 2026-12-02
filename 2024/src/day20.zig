@@ -1,4 +1,5 @@
 const std = @import("std");
+const solver_args = @import("solver_args.zig");
 const print = std.debug.print;
 const ArrayList = std.ArrayList;
 const Allocator = std.mem.Allocator;
@@ -85,29 +86,21 @@ fn inBounds(r: i32, c: i32, rows: usize, cols: usize) bool {
     return (r >= 0 and r < rows_i32 and c >= 0 and c < cols_i32);
 }
 
-pub fn solvePartOne() !void {
-    // example
-    const MIN_DIST_SAVE = 64;
-    // input
-    // const MIN_DIST_SAVE = 100;
-
+pub fn solvePartOne(file_name: []const u8, args: []const []const u8) !void {
+    const min_dist_save: u32 = if (try solver_args.example(args)) 64 else 100;
     const MAX_CHEAT_DIST = 2;
 
-    try solve(MAX_CHEAT_DIST, MIN_DIST_SAVE, "examples/day20.txt");
+    try solve(MAX_CHEAT_DIST, min_dist_save, file_name);
 }
 
-pub fn solvePartTwo() !void {
-    // example
-    const MIN_DIST_SAVE = 50;
-    // input
-    // const MIN_DIST_SAVE = 100;
-
+pub fn solvePartTwo(file_name: []const u8, args: []const []const u8) !void {
+    const min_dist_save: u32 = if (try solver_args.example(args)) 50 else 100;
     const MAX_CHEAT_DIST = 20;
 
-    try solve(MAX_CHEAT_DIST, MIN_DIST_SAVE, "examples/day20.txt");
+    try solve(MAX_CHEAT_DIST, min_dist_save, file_name);
 }
 
-fn solve(comptime max_cheat_dist: u32, comptime min_dist_save: u32, file_name: []const u8) !void {
+fn solve(comptime max_cheat_dist: u32, min_dist_save: u32, file_name: []const u8) !void {
     var gpa = std.heap.GeneralPurposeAllocator(.{}){};
     const allocator = gpa.allocator();
 

@@ -1,4 +1,5 @@
 const std = @import("std");
+const solver_args = @import("solver_args.zig");
 const print = std.debug.print;
 const ArrayList = std.ArrayList;
 const Allocator = std.mem.Allocator;
@@ -44,18 +45,16 @@ fn getInput(allocator: Allocator, file_name: []const u8) !ArrayList(Robot) {
     return robots;
 }
 
-pub fn solvePartOne() !void {
+pub fn solvePartOne(file_name: []const u8, args: []const []const u8) !void {
+    const is_example = try solver_args.example(args);
     var gpa = std.heap.GeneralPurposeAllocator(.{}){};
     const allocator = gpa.allocator();
 
-    const robots = try getInput(allocator, "examples/day14.txt");
+    const robots = try getInput(allocator, file_name);
     defer robots.deinit();
 
-    const rows = 103;
-    const cols = 101;
-
-    // const rows = 7;
-    // const cols = 11;
+    const rows: i32 = if (is_example) 7 else 103;
+    const cols: i32 = if (is_example) 11 else 101;
 
     const steps = 100;
 
@@ -100,11 +99,12 @@ pub fn solvePartOne() !void {
     print("{d}\n", .{res});
 }
 
-pub fn solvePartTwo() !void {
+pub fn solvePartTwo(file_name: []const u8, args: []const []const u8) !void {
+    try solver_args.requireNone(args);
     var gpa = std.heap.GeneralPurposeAllocator(.{}){};
     const allocator = gpa.allocator();
 
-    const robots = try getInput(allocator, "examples/day14.txt");
+    const robots = try getInput(allocator, file_name);
     defer robots.deinit();
 
     const rows: usize = 103;

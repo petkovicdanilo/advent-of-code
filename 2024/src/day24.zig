@@ -1,4 +1,5 @@
 const std = @import("std");
+const solver_args = @import("solver_args.zig");
 const print = std.debug.print;
 const ArrayList = std.ArrayList;
 const AutoHashMap = std.AutoHashMap;
@@ -136,11 +137,12 @@ fn stringCompare(_: void, str1: []const u8, str2: []const u8) bool {
     unreachable;
 }
 
-pub fn solvePartOne() !void {
+pub fn solvePartOne(file_name: []const u8, args: []const []const u8) !void {
+    try solver_args.requireNone(args);
     var gpa = std.heap.GeneralPurposeAllocator(.{}){};
     const allocator = gpa.allocator();
 
-    var input = try Input.init(allocator, "examples/day24.txt");
+    var input = try Input.init(allocator, file_name);
     defer input.deinit();
 
     // var it = input.wires_map.iterator();
@@ -182,12 +184,13 @@ pub fn solvePartOne() !void {
     print("{d}\n", .{res});
 }
 
-pub fn solvePartTwo() !void {
+pub fn solvePartTwo(file_name: []const u8, args: []const []const u8) !void {
+    try solver_args.requireNone(args);
     var gpa = std.heap.GeneralPurposeAllocator(.{}){};
     const allocator = gpa.allocator();
 
     // no example is suitable for analysis.
-    var input = try Input.init(allocator, "inputs/day24.txt");
+    var input = try Input.init(allocator, file_name);
     defer input.deinit();
 
     // var it = input.wires_map.iterator();

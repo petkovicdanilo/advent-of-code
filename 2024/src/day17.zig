@@ -1,4 +1,5 @@
 const std = @import("std");
+const solver_args = @import("solver_args.zig");
 const print = std.debug.print;
 const ArrayList = std.ArrayList;
 const Allocator = std.mem.Allocator;
@@ -198,11 +199,12 @@ const Computer = struct {
 };
 
 
-pub fn solvePartOne() !void {
+pub fn solvePartOne(file_name: []const u8, args: []const []const u8) !void {
+    try solver_args.requireNone(args);
     var gpa = std.heap.GeneralPurposeAllocator(.{}){};
     const allocator = gpa.allocator();
 
-    var computer = try Computer.init(allocator, "examples/day17.txt");
+    var computer = try Computer.init(allocator, file_name);
     defer computer.deinit();
 
     var res = ArrayList(u3).init(allocator);
@@ -223,11 +225,12 @@ pub fn solvePartOne() !void {
     print("\n", .{});
 }
 
-pub fn solvePartTwo() !void {
+pub fn solvePartTwo(file_name: []const u8, args: []const []const u8) !void {
+    try solver_args.requireNone(args);
     var gpa = std.heap.GeneralPurposeAllocator(.{}){};
     const allocator = gpa.allocator();
 
-    var computer = try Computer.init(allocator, "examples/day17.txt");
+    var computer = try Computer.init(allocator, file_name);
     defer computer.deinit();
 
     var skip: u6 = 0;

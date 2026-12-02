@@ -1,4 +1,5 @@
 const std = @import("std");
+const solver_args = @import("solver_args.zig");
 const print = std.debug.print;
 const ArrayList = std.ArrayList;
 const Allocator = std.mem.Allocator;
@@ -36,11 +37,12 @@ fn getInput(allocator: Allocator, file_name: []const u8) !Input {
     return input;
 }
 
-pub fn solvePartOne() !void {
+pub fn solvePartOne(file_name: []const u8, args: []const []const u8) !void {
+    try solver_args.requireNone(args);
     var gpa = std.heap.GeneralPurposeAllocator(.{}){};
     const allocator = gpa.allocator();
 
-    const input = try getInput(allocator, "examples/day10.txt");
+    const input = try getInput(allocator, file_name);
 
     var visited = AutoHashMap(Position, AutoHashMap(Position, void)).init(allocator);
 
@@ -134,11 +136,12 @@ fn findTrailheadsFrom(
     try visited.put(.{.r = r, .c = c}, reachable_nines);
 }
 
-pub fn solvePartTwo() !void {
+pub fn solvePartTwo(file_name: []const u8, args: []const []const u8) !void {
+    try solver_args.requireNone(args);
     var gpa = std.heap.GeneralPurposeAllocator(.{}){};
     const allocator = gpa.allocator();
 
-    const input = try getInput(allocator, "examples/day10.txt");
+    const input = try getInput(allocator, file_name);
 
     var trailhead_matrix = ArrayList(ArrayList(u32)).init(allocator);
     for (input.items) |input_row| {
@@ -234,4 +237,3 @@ fn inBounds(r: i32, c: i32, rows: usize, cols: usize) bool {
 
     return (r >= 0 and r < rows_i32 and c >= 0 and c < cols_i32);
 }
-

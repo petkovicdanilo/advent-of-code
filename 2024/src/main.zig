@@ -1,3 +1,4 @@
+const std = @import("std");
 const day1 = @import("day1.zig");
 const day2 = @import("day2.zig");
 const day3 = @import("day3.zig");
@@ -24,53 +25,54 @@ const day23 = @import("day23.zig");
 const day24 = @import("day24.zig");
 const day25 = @import("day25.zig");
 
+const Solver = *const fn ([]const u8, []const []const u8) anyerror!void;
+const solvers = [_][2]?Solver{
+    .{ &day1.solvePartOne, &day1.solvePartTwo },
+    .{ &day2.solvePartOne, &day2.solvePartTwo },
+    .{ &day3.solvePartOne, &day3.solvePartTwo },
+    .{ &day4.solvePartOne, &day4.solvePartTwo },
+    .{ &day5.solvePartOne, &day5.solvePartTwo },
+    .{ &day6.solvePartOne, &day6.solvePartTwo },
+    .{ &day7.solvePartOne, &day7.solvePartTwo },
+    .{ &day8.solvePartOne, &day8.solvePartTwo },
+    .{ &day9.solvePartOne, &day9.solvePartTwo },
+    .{ &day10.solvePartOne, &day10.solvePartTwo },
+    .{ &day11.solvePartOne, &day11.solvePartTwo },
+    .{ &day12.solvePartOne, &day12.solvePartTwo },
+    .{ &day13.solvePartOne, &day13.solvePartTwo },
+    .{ &day14.solvePartOne, &day14.solvePartTwo },
+    .{ &day15.solvePartOne, &day15.solvePartTwo },
+    .{ &day16.solvePartOne, &day16.solvePartTwo },
+    .{ &day17.solvePartOne, &day17.solvePartTwo },
+    .{ &day18.solvePartOne, &day18.solvePartTwo },
+    .{ &day19.solvePartOne, &day19.solvePartTwo },
+    .{ &day20.solvePartOne, &day20.solvePartTwo },
+    .{ &day21.solvePartOne, &day21.solvePartTwo },
+    .{ &day22.solvePartOne, &day22.solvePartTwo },
+    .{ &day23.solvePartOne, &day23.solvePartTwo },
+    .{ &day24.solvePartOne, &day24.solvePartTwo },
+    .{ &day25.solvePartOne, null },
+};
+
 pub fn main() !void {
-    // try day1.solvePartOne();
-    // try day1.solvePartTwo();
-    // try day2.solvePartOne();
-    // try day2.solvePartTwo();
-    // try day3.solvePartOne();
-    // try day3.solvePartTwo();
-    // try day4.solvePartOne();
-    // try day5.solvePartOne();
-    // try day5.solvePartTwo();
-    // try day6.solvePartOne();
-    // try day6.solvePartTwo();
-    // try day7.solvePartOne();
-    // try day7.solvePartTwo();
-    // try day8.solvePartOne();
-    // try day8.solvePartTwo();
-    // try day9.solvePartOne();
-    // try day9.solvePartTwo();
-    // try day10.solvePartOne();
-    // try day10.solvePartTwo();
-    // try day11.solvePartOne();
-    // try day11.solvePartTwo();
-    // try day12.solvePartOne();
-    // try day12.solvePartTwo();
-    // try day13.solvePartOne();
-    // try day13.solvePartTwo();
-    // try day14.solvePartOne();
-    // try day14.solvePartTwo();
-    // try day15.solvePartOne();
-    // try day15.solvePartTwo();
-    // try day16.solvePartOne();
-    // try day16.solvePartTwo();
-    // try day17.solvePartOne();
-    // try day17.solvePartTwo();
-    // try day18.solvePartOne();
-    // try day18.solvePartTwo();
-    // try day19.solvePartOne();
-    // try day19.solvePartTwo();
-    // try day20.solvePartOne();
-    // try day20.solvePartTwo();
-    // try day21.solvePartOne();
-    // try day21.solvePartTwo();
-    // try day22.solvePartOne();
-    // try day22.solvePartTwo();
-    // try day23.solvePartOne();
-    // try day23.solvePartTwo();
-    // try day24.solvePartOne();
-    // try day24.solvePartTwo();
-    // try day25.solvePartOne();
+    const allocator = std.heap.page_allocator;
+    const argv = try std.process.argsAlloc(allocator);
+    defer std.process.argsFree(allocator, argv);
+
+    if (argv.len < 4) {
+        std.debug.print("Usage: aoc DAY PART INPUT_FILE [-- SOLVER_ARGS...]\n", .{});
+        return error.InvalidArguments;
+    }
+
+    const day = try std.fmt.parseInt(usize, argv[1], 10);
+    const part = try std.fmt.parseInt(usize, argv[2], 10);
+    if (day < 1 or day > solvers.len or part < 1 or part > 2) {
+        return error.InvalidDayOrPart;
+    }
+
+    const solver = solvers[day - 1][part - 1] orelse return error.InvalidDayOrPart;
+    const args = try allocator.alloc([]const u8, argv.len - 4);
+    defer allocator.free(args);
+    for (argv[4..], 0..) |arg, index| args[index] = arg;
+    try solver(argv[3], args);
 }
