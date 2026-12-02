@@ -13,7 +13,10 @@ def _sort(input: list[int], ascending: bool) -> list[tuple[int, int]]:
 
     return list(sorted(count_dict.items(), key=lambda el: el[1], reverse=not ascending))
 
-def solve_part_one(input: list[int]):
+def part1(input_file: str, args: list[str]) -> None:
+    if args:
+        raise ValueError(f"Unexpected solver argument: {args[0]}")
+    input = parse_input(input_file)
     sorted_count = _sort(input, False)
     res = 1
     for id, _ in sorted_count[:3]:
@@ -21,16 +24,13 @@ def solve_part_one(input: list[int]):
 
     print(res)
 
-def solve_part_two(input: list[int]):
+def part2(input_file: str, args: list[str]) -> None:
+    if args:
+        raise ValueError(f"Unexpected solver argument: {args[0]}")
+    input = parse_input(input_file)
     sorted_count = _sort(input, True)
     res = 1
     for id, _ in sorted_count[:3]:
         res *= id
 
     print(res)
-
-if __name__ == "__main__":
-    input = parse_input("example.txt")
-    # input = parse_input("input.txt")
-    solve_part_one(input)
-    solve_part_two(input)

@@ -1,2 +1,4 @@
 example*.txt
 input*.txt
+__pycache__/
+*.pyc

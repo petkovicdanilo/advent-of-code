@@ -32,11 +32,17 @@ def distance(program: list[str]) -> int:
 
     return dist
 
-def solve_part_one(program: list[str]):
+def part1(input_file: str, args: list[str]) -> None:
+    if args:
+        raise ValueError(f"Unexpected solver argument: {args[0]}")
+    program = parse_input(input_file)
     res = distance(program)
     print(res)
 
-def solve_part_two(program: list[str]):
+def part2(input_file: str, args: list[str]) -> None:
+    if args:
+        raise ValueError(f"Unexpected solver argument: {args[0]}")
+    program = parse_input(input_file)
     program = sorted(program, key=lambda c: color_to_mod[c])
     count_map: dict[str, int] = {}
     for c in program:
@@ -53,18 +59,3 @@ def solve_part_two(program: list[str]):
 
     res = distance(new_program)
     print(res)
-
-if __name__ == "__main__":
-    # program = parse_input("example1.txt")
-    # program = parse_input("example2.txt")
-    # program = parse_input("example3.txt")
-    # program = parse_input("example4.txt")
-    # program = parse_input("example5.txt")
-    # program = parse_input("example6.txt")
-    # program = parse_input("example7.txt")
-    # program = parse_input("example8.txt")
-
-    program = parse_input("input.txt")
-
-    solve_part_one(program)
-    solve_part_two(program)
