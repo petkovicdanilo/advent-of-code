@@ -15,7 +15,7 @@ def main() -> None:
     solver_args = sys.argv[4:]
 
     solution = cast(DayModule,
-                    cast(object, importlib.import_module(f"day{day}.day{day}")))
+                    cast(object, importlib.import_module(f"day{day}")))
     if part == "1":
         solution.part1(input_file, solver_args)
     elif part == "2":
