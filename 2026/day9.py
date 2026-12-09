@@ -1,5 +1,7 @@
-from collections import deque
 from enum import Enum
+import sys
+
+sys.setrecursionlimit(100000)
 
 def parse_input(file_name: str) -> list[list[str]]:
     res: list[list[str]] = []
@@ -115,16 +117,7 @@ def calculate_cost(input: list[list[str]]) -> int:
             res += (1 + r + 1000 * c) * tile_cost
     return res
 
-def part1(input_file: str, args: list[str]) -> None:
-    if args:
-        raise ValueError(f"Unexpected solver argument: {args[0]}")
-    input = parse_input(input_file)
-
-    # for r, row in enumerate(input):
-    #     for c, ch in enumerate(row):
-    #         print(ch, end="")
-    #     print()
-
+def explore_part1(input: list[list[str]]):
     rows = len(input)
     cols = len(input[0])
 
@@ -153,6 +146,101 @@ def part1(input_file: str, args: list[str]) -> None:
                 input[r][c] = tile
                 explored_new = True
 
+def explore_part2(
+        input: list[list[str]],
+        curr: tuple[int, int],
+        origin_dir: Direction,
+        visited: set[tuple[int, int]],
+        stop: tuple[int, int]
+) -> bool:
+    visited.add(curr)
+    (r, c) = curr
+    # print("checking", input[r][c], "at", curr)
+
+    # for _, row in enumerate(input):
+    #     for _, ch in enumerate(row):
+    #         print(ch, end="")
+    #     print()
+
+    # import random
+    # if random.random() > 0.8:
+    #     print(len(visited))
+
+    # fail early if we have any position
+    # that has no possibilities in this configuration
+    for rr, row in enumerate(input):
+        for cc, ch in enumerate(row):
+            if ch != ".":
+                continue
+            possible_tiles = find_possible_tiles(input, rr, cc)
+            if len(possible_tiles) == 0:
+                visited.remove(curr)
+                return False
+
+    if (r, c) == stop:
+        rows = len(input)
+        cols = len(input[0])
+        if len(visited) == rows * cols:
+            visited.remove(curr)
+            return True
+        visited.remove(curr)
+        return False
+
+    if input[r][c] != ".":
+        tile = input[r][c]
+        next_dir = next(iter(tile_connection_map[tile] - set({origin_dir})))
+        (dr, dc) = next_dir.get_diff()
+        (new_r, new_c) = (r + dr, c + dc)
+        # print("next is", input[new_r][new_c], "at", (new_r, new_c))
+
+        if (new_r, new_c) not in visited:
+            found: bool = explore_part2(
+                input, (new_r, new_c), next_dir.reverse(), visited, stop)
+            visited.remove(curr)
+            return found
+
+        visited.remove(curr)
+        return False
+
+    possible_tiles = find_possible_tiles(input, curr[0], curr[1])
+
+    if len(possible_tiles) == 0:
+        # print("no next")
+        visited.remove(curr)
+        return False
+
+    for tile in possible_tiles:
+        input[r][c] = tile
+        # print("trying", curr, "to be", tile)
+        next_dir = next(iter(tile_connection_map[tile] - set({origin_dir})))
+        (dr, dc) = next_dir.get_diff()
+        (new_r, new_c) = (r + dr, c + dc)
+        # print("next is", input[new_r][new_c], "at", (new_r, new_c))
+
+        if (new_r, new_c) not in visited:
+            found = explore_part2(
+                input, (new_r, new_c), next_dir.reverse(), visited, stop)
+            if found:
+                visited.remove(curr)
+                # don't reset it if we have found the correct tile for this position.
+                return True
+        input[r][c] = "."
+
+    visited.remove(curr)
+    return False
+
+def part1(input_file: str, args: list[str]) -> None:
+    if args:
+        raise ValueError(f"Unexpected solver argument: {args[0]}")
+    input = parse_input(input_file)
+
+    # for r, row in enumerate(input):
+    #     for c, ch in enumerate(row):
+    #         print(ch, end="")
+    #     print()
+
+    explore_part1(input)
+
     # for r, row in enumerate(input):
     #     for c, ch in enumerate(row):
     #         print(ch, end="")
@@ -164,4 +252,26 @@ def part1(input_file: str, args: list[str]) -> None:
 def part2(input_file: str, args: list[str]) -> None:
     if args:
         raise ValueError(f"Unexpected solver argument: {args[0]}")
-    _ = parse_input(input_file)
+    input = parse_input(input_file)
+
+    explore_part1(input)
+
+    start = (0, 1)
+    dir = Direction.LEFT
+    visited: set[tuple[int, int]] = set()
+    visited.add(start)
+
+    for r, row in enumerate(input):
+        for c, ch in enumerate(row):
+            if ch == "#":
+                visited.add((r, c))
+
+    _ = explore_part2(input, start, dir, visited, (0, 0))
+
+    # for r, row in enumerate(input):
+    #     for c, ch in enumerate(row):
+    #         print(ch, end="")
+    #     print()
+
+    res = calculate_cost(input)
+    print(res)
